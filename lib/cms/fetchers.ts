@@ -30,13 +30,18 @@ import {
 
 const revalidate = 60;
 
+function logCmsError(scope: string, error: unknown) {
+  console.error(`[cms] ${scope} fetch failed`, error);
+}
+
 export async function getNavigation() {
   if (!hasSanityEnv) return fallbackNavigation;
 
   try {
     const data = await client.fetch<{ items?: NavItem[] }>(navigationQuery, {}, { next: { revalidate } });
     return data?.items?.length ? data.items : fallbackNavigation;
-  } catch {
+  } catch (error) {
+    logCmsError("navigation", error);
     return fallbackNavigation;
   }
 }
@@ -47,7 +52,8 @@ export async function getHomePageContent() {
   let data: Partial<HomePageContent> | null = null;
   try {
     data = await client.fetch<Partial<HomePageContent> | null>(homePageQuery, {}, { next: { revalidate } });
-  } catch {
+  } catch (error) {
+    logCmsError("homePage", error);
     return fallbackHomePage;
   }
 
@@ -69,7 +75,8 @@ export async function getAboutContent() {
   let data: Partial<AboutContent> | null = null;
   try {
     data = await client.fetch<Partial<AboutContent> | null>(aboutQuery, {}, { next: { revalidate } });
-  } catch {
+  } catch (error) {
+    logCmsError("aboutPage", error);
     return fallbackAbout;
   }
 
@@ -86,7 +93,8 @@ export async function getServices() {
   try {
     const data = await client.fetch<Service[] | null>(servicesQuery, {}, { next: { revalidate } });
     return data?.length ? data : fallbackServices;
-  } catch {
+  } catch (error) {
+    logCmsError("services", error);
     return fallbackServices;
   }
 }
@@ -97,7 +105,8 @@ export async function getTestimonials() {
   try {
     const data = await client.fetch<Testimonial[] | null>(testimonialsQuery, {}, { next: { revalidate } });
     return data?.length ? data : fallbackTestimonials;
-  } catch {
+  } catch (error) {
+    logCmsError("testimonials", error);
     return fallbackTestimonials;
   }
 }
@@ -108,7 +117,8 @@ export async function getContactInfo() {
   let data: Partial<ContactInfo> | null = null;
   try {
     data = await client.fetch<Partial<ContactInfo> | null>(contactInfoQuery, {}, { next: { revalidate } });
-  } catch {
+  } catch (error) {
+    logCmsError("contactInfo", error);
     return fallbackContactInfo;
   }
 
@@ -124,7 +134,8 @@ export async function getFooter() {
   let data: Partial<FooterContent> | null = null;
   try {
     data = await client.fetch<Partial<FooterContent> | null>(footerQuery, {}, { next: { revalidate } });
-  } catch {
+  } catch (error) {
+    logCmsError("footer", error);
     return fallbackFooter;
   }
 

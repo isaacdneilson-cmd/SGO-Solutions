@@ -6,5 +6,5 @@ export const client = createClient({
   projectId: projectId || 'placeholder-project-id',
   dataset,
   apiVersion,
-  useCdn: true, // Set to false if statically generating pages, using ISR or tag-based revalidation
+  useCdn: false, // Use fresh API reads for ISR/revalidation paths
 })

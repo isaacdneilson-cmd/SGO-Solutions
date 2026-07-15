@@ -67,7 +67,7 @@ export const testimonialsQuery = groq`
 `;
 
 export const contactInfoQuery = groq`
-  *[_type == "contactInfo"][0]{
+  *[_type == "contactInfo"] | order(_updatedAt desc)[0]{
     heading,
     email,
     phone,
